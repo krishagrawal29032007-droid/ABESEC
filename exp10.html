@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-commerce Navbar</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Verdana, sans-serif; }
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background: #172a3a;
+  padding: 1rem 4vw;
+}
+.navbar a, .logo { color: #fff; text-decoration: none; }
+.logo { font-size: 1.5rem; font-weight: bold; }
+.actions { display: flex; gap: 1rem; }
+.nav-links { list-style: none; }
+.nav-links a { display: inline-block; padding: .6rem .8rem; }
+.nav-links a:hover { color: #ffc857; }
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 5vw;
+  background: #ffe9b3;
+}
+.hero a {
+  display: inline-block;
+  background: #172a3a;
+  color: #fff;
+  padding: .8em 1.6em;
+  text-decoration: none;
+}
+
+/* Mobile first */
+.nav-links {
+  order: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.offers { padding: 1rem; }
+.offers div {
+  display: block;
+  border: 1px solid #999;
+  padding: 1rem;
+  margin: .5rem 0;
+  text-align: center;
+}
+footer { clear: both; text-align: center; padding: 1rem; }
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .nav-links { order: 0; width: auto; flex-direction: row; font-size: .85rem; }
+  .offers div { float: left; width: 32%; margin: .5rem .66%; }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+  .nav-links { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">ShopEase</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">Deals</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="actions">
+    <a href="#">Cart 🛒</a>
+    <a href="#">Login</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Winter sale at ShopEase</h1>
+  <p>Flat 40% off on jackets and sweaters (sample offer).</p>
+  <a href="#">Shop the sale</a>
+</section>
+
+<div class="offers">
+  <div>Free delivery</div>
+  <div>Easy returns</div>
+  <div>Secure payment</div>
+</div>
+
+<footer>© 2026 ShopEase</footer>
+</body>
+</html>
