@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Product Grid</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eef2f3;margin:0;padding:20px;text-align:center}
+#q{width:100%;max-width:360px;padding:10px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;padding:14px;border-radius:8px}
+.img{height:140px;display:grid;place-items:center;font-size:70px;background:#d5e5e8}
+.price{color:#0a6470;font-weight:bold}
+button{padding:8px 16px;background:#0a6470;color:#fff;border:0;cursor:pointer}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Responsive product grid</h1>
+<input type="search" id="q" placeholder="Search products" aria-label="Search products">
+<div class="grid" id="g"></div>
+<p id="none" hidden>No products match. Try another word.</p>
+<script>
+const items=[['🎧','Headphones',1299],['⌚','Smart watch',1999],['👟','Running shoes',1499],['🎒','Backpack',899],['📱','Phone stand',249],['💡','Desk lamp',699],['🧢','Cap',299],['☕','Coffee mug',349]];
+const g=document.getElementById('g');
+g.innerHTML=items.map(([i,n,p])=>`<div class="card"><div class="img">${i}</div><h3>${n}</h3><p class="price">₹${p.toLocaleString('en-IN')}</p><button>Add to cart</button></div>`).join('');
+g.onclick=e=>{if(e.target.tagName==='BUTTON')e.target.textContent='Added';};
+document.getElementById('q').oninput=e=>{let n=0;[...g.children].forEach(c=>{const ok=c.querySelector('h3').textContent.toLowerCase().includes(e.target.value.toLowerCase());c.hidden=!ok;if(ok)n++;});document.getElementById('none').hidden=n>0;};
+</script>
+</body>
+</html>
