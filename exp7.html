@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navigation Menu</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; }
+
+/* block */
+header {
+  display: block;
+  background: #2b2d42;
+  color: #fff;
+  padding: 18px;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+/* inline */
+span { display: inline; color: #ef8354; }
+
+ul { list-style: none; margin: 0; padding: 10px; }
+a { text-decoration: none; color: #111; padding: 8px 14px; border-radius: 4px; }
+a:hover, a.on { background: #ef8354; }
+
+/* inline-block */
+.ib { text-align: center; }
+.ib li { display: inline-block; margin: 4px; }
+
+/* float */
+.fl { background: #dfe3ee; }
+.fl li { float: left; margin: 4px; line-height: 2.2; }
+.fl li.right { float: right; }
+
+/* clear */
+.clear { clear: both; }
+
+aside {
+  float: right;
+  width: 180px;
+  margin: 12px;
+  padding: 12px;
+  border: 2px dashed #2b2d42;
+}
+p { padding: 0 12px; line-height: 1.6; }
+footer {
+  clear: both;
+  background: #2b2d42;
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<header>My <span>College</span> Portal</header>
+
+<!-- inline-block menu -->
+<nav class="ib">
+  <ul>
+    <li><a href="#" class="on">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Courses</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- float menu -->
+<nav class="fl">
+  <ul>
+    <li><a href="#">Dashboard</a></li>
+    <li><a href="#">Profile</a></li>
+    <li><a href="#">Messages</a></li>
+    <li class="right"><a href="#">Logout</a></li>
+  </ul>
+  <div class="clear"></div>
+</nav>
+
+<aside>Notice: this box is floated right.</aside>
+<p>This paragraph wraps around the floated notice box. The <span>inline</span> word stays within the line, while block elements start on a new line.</p>
+<footer>This footer uses clear: both, so it stays below the float.</footer>
+</body>
+</html>
