@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexbox Profile Cards</title>
+<style>
+body{font-family:'Trebuchet MS',sans-serif;background:#fdf6ec;margin:20px;text-align:center}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.box{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px;min-height:420px;margin-top:20px;border:2px dashed #c9a66b;padding:10px}
+.card{display:flex;flex-direction:column;align-items:center;width:220px;background:#fff;padding:16px;border-bottom:6px solid #7a3e65}
+.av{display:flex;justify-content:center;align-items:center;width:70px;height:70px;border-radius:50%;background:#7a3e65;color:#fff;font-size:1.3rem}
+h2{font-size:1.1rem}
+</style>
+</head>
+<body>
+<h1>Student profile cards</h1>
+<div class="controls">
+ <label>flex-direction <select data-p="flexDirection"><option>row</option><option>column</option><option>row-reverse</option><option>column-reverse</option></select></label>
+ <label>justify-content <select data-p="justifyContent"><option>center</option><option>flex-start</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select></label>
+ <label>align-items <select data-p="alignItems"><option>center</option><option>flex-start</option><option>flex-end</option><option>stretch</option></select></label>
+</div>
+<main class="box">
+<article class="card"><div class="av">PS</div><h2>Priya Sharma</h2><p>B.Tech CSE<br>Roll No: 24CS101</p><p class="tags">HTML, CSS, Java</p><a href="mailto:priya@example.com">Send email</a></article>
+<article class="card"><div class="av">AV</div><h2>Arjun Verma</h2><p>B.Tech IT<br>Roll No: 24IT114</p><p class="tags">Python, SQL</p><a href="mailto:arjun@example.com">Send email</a></article>
+<article class="card"><div class="av">SK</div><h2>Sana Khan</h2><p>B.Tech ECE<br>Roll No: 24EC109</p><p class="tags">Circuits, C</p><a href="mailto:sana@example.com">Send email</a></article>
+</main>
+<script>
+document.querySelectorAll('select').forEach(s=>s.onchange=()=>document.querySelector('.box').style[s.dataset.p]=s.value);
+</script>
+</body>
+</html>
